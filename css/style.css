@@ -2,12 +2,12 @@ body {
     margin: 0;
     font-size: 1.2rem;
     font-family: "Noto Serif TC", Georgia, serif;
-    color: #f5efe6;
+    color: #000000;
     background:
-        linear-gradient(rgba(25, 18, 12, 0.6), rgba(25, 18, 12, 0.85)),
-        url("../images/f1.jpg") center / cover no-repeat fixed #19120c;
+        linear-gradient(rgba(162, 162, 162, 0.6), rgba(255, 255, 255, 0.85)),
+        url("../images/f1.jpg") center / cover no-repeat fixed #fafafa;
 }
-::selection { background: #ffdd00; color: #1e1610; }
+::selection { background: #d04c00; color: #1e1610; }
 
 section {
     width: 90vw;
@@ -15,17 +15,17 @@ section {
     margin: 40px auto;
     padding: 30px;
     box-sizing: border-box;
-    border: 2px solid rgba(212, 188, 55, 0.6);
+    border: 2px solid rgb(1, 167, 12);
     border-radius: 20px;
-    background: rgba(25, 18, 12, 0.35);
+    background: rgba(255, 255, 255, 0.784);
     backdrop-filter: blur(6px);
     text-align: center;
 }
 h1 {
-    color: #d4bf37;
+    color: #ce4800;
     letter-spacing: 8px;
     font-size: clamp(2rem, 5vw, 4rem);
-    text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.7);
+    text-shadow: 3px 3px 10px rgb(234, 255, 49);
     margin: 10px 0 10px;
 }
 .hint { margin: 0 0 30px; opacity: 0.7; font-size: 1rem; }
@@ -36,7 +36,7 @@ h1 {
     font: inherit;
     font-size: 1.1rem;
     letter-spacing: 4px;
-    color: #f5efe6;
+    color: #000000;
     border: 1px solid #d4cf37;
     border-radius: 999px;
     background: rgba(212, 55, 149, 0.25);
@@ -48,20 +48,33 @@ h1 {
 #drawBtn:focus-visible { outline: 3px solid #ffdd00; outline-offset: 3px; }
 
 /* ---------- 抽到的卡片 ---------- */
-.stage { margin: 40px auto 20px; min-height: 480px; display: flex; justify-content: center; }
+.stage { margin: 40px auto 20px; min-height: 520px; display: flex; justify-content: center; align-items: flex-start; }
 
 .card {
     position: relative;
-    width: min(320px, 100%);
+    width: min(420px, 100%);
     box-sizing: border-box;
-    padding: 20px;
+    padding: 22px 24px 26px;
     line-height: 2rem;
     border: 1px solid rgba(212, 212, 55, 0.6);
-    border-radius: 12px;
+    border-radius: 14px;
     background: rgba(255, 255, 255, 0.12);
     box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
     animation: reveal 0.7s cubic-bezier(.2, .8, .2, 1);
 }
+
+.card .head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(200, 53, 0, 0.35);
+}
+.card .head h2 { margin: 0; }
+.card .head .region { margin: 0; }
+
 @keyframes reveal {
     from { transform: rotateY(90deg) scale(0.8); opacity: 0; }
     to   { transform: none; opacity: 1; }
@@ -73,22 +86,32 @@ h1 {
     object-fit: contain;
     border-radius: 10px;
     margin-bottom: 15px;
-    background: rgba(0, 0, 0, 0.35);
+    background: rgb(255, 255, 255);
 }
 .card .ph {   /* 圖片找不到時的提示 */
     display: flex; align-items: center; justify-content: center;
     width: 100%; aspect-ratio: 1 / 1; margin-bottom: 15px;
-    border: 2px dashed rgba(212, 188, 55, 0.6); border-radius: 10px;
+    border: 2px dashed rgb(0, 153, 54); border-radius: 10px;
     font-size: 0.9rem; padding: 10px; box-sizing: border-box; word-break: break-all;
 }
-.card h2 { margin: 0 0 6px; color: #d4bf37; letter-spacing: 3px; font-size: 1.5rem; }
+.card h2 { margin: 0 0 6px; color: #c83500; letter-spacing: 3px; font-size: 1.5rem; }
 .card p  { margin: 0; text-align: left; overflow-wrap: anywhere; }
+.card .region {
+    display: inline-block;
+    margin: 0 0 12px;
+    padding: 4px 14px;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    color: #fffefd;
+    background: #cb3600;
+    border-radius: 999px;
+}
 
 /* ---------- 特別角色：彩虹流動發光 ---------- */
 .card.rainbow {
     border: 3px solid transparent;
     background:
-        linear-gradient(rgba(25, 18, 12, 0.92), rgba(25, 18, 12, 0.92)) padding-box,
+        linear-gradient(rgba(250, 250, 250, 0.92), rgba(255, 254, 252, 0.92)) padding-box,
         linear-gradient(90deg, #ff0040, #ff9900, #ffee00, #33ff66, #00ccff, #6644ff, #ff00cc, #ff0040) border-box;
     background-size: 100% 100%, 300% 100%;
     animation: reveal 0.7s cubic-bezier(.2, .8, .2, 1), flow 3s linear infinite 0.7s;
@@ -112,6 +135,31 @@ h1 {
     color: transparent;
     animation: flow 3s linear infinite;
 }
+
+.card .speech { text-align: left; }
+.card .speech p {
+    margin: 0 0 1em;
+    font-size: 1.05rem;
+    line-height: 2;
+    letter-spacing: 0.04em;
+    text-align: left;            /* 中文兩端對齊容易出現怪間距，改靠左 */
+    overflow-wrap: anywhere;
+    line-break: strict;
+}
+.card .speech p.ask {
+    border-left: 3px solid #c83500;
+    background: rgba(200, 53, 0, 0.07);
+}
+.card .speech p:last-child { margin-bottom: 0; }
+
+/* 最後一段＝角色的真正需求，加強調線 */
+.card .speech p.ask {
+    padding: 8px 0 8px 14px;
+    border-left: 3px solid #c83500;
+    background: rgba(200, 53, 0, 0.07);
+    border-radius: 0 8px 8px 0;
+}
+
 @keyframes flow { to { background-position: 300% 0, 300% 0; } }
 
 @media (prefers-reduced-motion: reduce) {
