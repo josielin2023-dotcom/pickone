@@ -107,6 +107,22 @@ h1 {
     border-radius: 999px;
 }
 
+.card .tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+.card .ref {
+    display: inline-block;
+    padding: 4px 14px;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    color: #fffefd;
+    background: rgb(0, 130, 40);   /* 綠色，和地點的橘色區分 */
+    border-radius: 999px;
+}
+
 /* ---------- 特別角色：彩虹流動發光 ---------- */
 .card.rainbow {
     border: 3px solid transparent;
