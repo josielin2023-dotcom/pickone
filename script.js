@@ -20,7 +20,7 @@ const characters = [
     { name: '單身狗(鼠)', region: 'E 邊境綠地區', image: 'images/a7.jpg',
       desc: '「我其實沒什麼要求啦，一個人也可以過得很好。\n只是每天回家，總希望有個地方可以好好放空。\n朋友說要來找我？再說吧。我比較喜歡那種不用特別跟誰打招呼的生活。」' },
 
-    { name: '玉皇大帝', region: 'A 廟口入口區', image: 'images/a2.jpg', rainbow: true,
+    { name: '玉皇大帝', region: 'A 廟口入口區', image: 'images/a2.jpg', rainbow: true, weight: 0.1,
       desc: '「朕平時公務繁忙，俯瞰眾生乃日常之事。\n住處不必過於奢華，但若一抬頭就只能看見別人的屋頂，實在有失身分。\n還有，來朝見的人，總得知道自己該往哪裡走吧？」' },
 ];
 /* ============================================== */
@@ -28,30 +28,31 @@ const characters = [
 const stage = document.getElementById('stage');
 const btn = document.getElementById('drawBtn');
 
-/* 洗牌袋抽法：把 7 位洗牌後依序抽，抽完再重新洗牌。
-   每一輪 7 張一定各出現一次（不重複），長期下來每位機率仍然相同。
-   換輪時也會避免「上一輪最後一張」接著就是「下一輪第一張」。 */
-let bag = [];
-let last = -1;
-
-function shuffle(arr) {
-    for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [arr[i], arr[j]] = [arr[j], arr[i]];
-    }
-    return arr;
-}
+/* 加權抽法 + 避開最近抽過的角色。
+   AVOID_RECENT = 3 代表最近 3 張抽過的都不會再出現。
+   角色共 7 位，建議設在 1～4 之間。 */
+const AVOID_RECENT = 3;
+let recent = [];
 
 function nextIndex() {
-    if (bag.length === 0) {
-        bag = shuffle(characters.map((_, i) => i));
-        if (bag[0] === last && bag.length > 1) {
-            const k = 1 + Math.floor(Math.random() * (bag.length - 1));
-            [bag[0], bag[k]] = [bag[k], bag[0]];
-        }
+    const n = Math.min(AVOID_RECENT, characters.length - 1);  // 保險：至少留一位可抽
+
+    const weights = characters.map((c, i) =>
+        recent.includes(i) ? 0 : (c.weight ?? 1)
+    );
+    const total = weights.reduce((a, b) => a + b, 0);
+
+    let r = Math.random() * total;
+    let pick = weights.findIndex(w => w > 0);   // 浮點數誤差的保險
+    for (let i = 0; i < weights.length; i++) {
+        if (weights[i] === 0) continue;
+        r -= weights[i];
+        if (r < 0) { pick = i; break; }
     }
-    last = bag.shift();
-    return last;
+
+    recent.push(pick);
+    if (recent.length > n) recent.shift();
+    return pick;
 }
 
 /* 自動分段：有 \n 就照 \n 切；沒有就依句號斷句，每累積約 40 字成一段 */
